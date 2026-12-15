@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Дім на автопілоті з Gravity. Огляньте квартиру в 3D, перевірте сценарії розумного дому й підберіть комплектацію.">
+  <meta name="theme-color" content="#f6f2eb">
+  <title>Дім на автопілоті · Gravity</title>
+  <link rel="icon" href="assets/gravity-mark.png" type="image/png">
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="demo-motion.css?v=30">
+  <link rel="stylesheet" href="benefits.css?v=33">
+  <link rel="stylesheet" href="apartment-viewer.css?v=24">
+  <link rel="stylesheet" href="site-motion.css?v=15">
+  <link rel="stylesheet" href="estimate-ui.css?v=17">
+  <link rel="stylesheet" href="quote-document.css?v=17">
+  <link rel="stylesheet" href="cabinet-viewer.css?v=18">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three-0.187.0/build/three.module.js",
+        "three/addons/": "./vendor/three-0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script defer src="quote-data.js?v=17"></script>
+  <script defer src="hero-explore.js?v=30"></script>
+  <script defer src="benefits.js?v=19"></script>
+  <script defer src="quote.js?v=17"></script>
+  <script defer src="quote-document.js?v=17"></script>
+  <script type="module" src="apartment-load.js?v=24"></script>
+  <script type="module" src="cabinet-load.js?v=23"></script>
+  <script defer src="site-motion.js?v=24"></script>
+  <script defer src="site.js?v=portfolio-1"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти до вмісту</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="Gravity, на початок"><img src="assets/gravity-logo.png" width="521" height="128" alt="Gravity"></a>
+      <nav aria-label="Розділи">
+        <a href="#visualization" data-open-apartment>3D-демо</a>
+        <a href="#estimate">Прорахунок</a>
+      </nav>
+      <a class="header-contact" href="#contact">Отримати консультацію</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="title">
+      <div class="shell hero-inner">
+        <div class="hero-content">
+          <h1 id="title">Дім на <span>автопілоті</span></h1>
+          <p class="hero-lead">Освітлення, клімат і захист квартири під одним керуванням.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#estimate">Переглянути прорахунок</a>
+            <a class="hero-demo-link" href="#visualization" data-open-apartment>Оглянути квартиру в 3D</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image-window">
+            <div class="hero-map" data-active="climate">
+              <img src="assets/quote-apartment.webp" width="958" height="675" fetchpriority="high" alt="Ілюстрація однокімнатної квартири Gravity">
+              <div class="hero-hotspots" role="group" aria-label="Керування квартирою" hidden>
+                <button type="button" data-hero-point="climate" style="--x:18.5%;--y:27%" aria-pressed="true" aria-controls="hero-system"><span class="hero-point-pin" aria-hidden="true"></span><span class="hero-point-label">Клімат</span></button>
+                <button type="button" data-hero-point="lighting" style="--x:53.8%;--y:22.2%" aria-pressed="false" aria-controls="hero-system"><span class="hero-point-pin" aria-hidden="true"></span><span class="hero-point-label">Світло</span></button>
+                <button type="button" data-hero-point="scene" style="--x:74.7%;--y:44.5%" aria-pressed="false" aria-controls="hero-system"><span class="hero-point-pin" aria-hidden="true"></span><span class="hero-point-label">Сценарії</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="hero-system" id="hero-system">
+            <div class="hero-system-copy" aria-live="polite">
+              <strong>Клімат</strong>
+              <p>Змініть цільову температуру й подивіться на реакцію клімату.</p>
+            </div>
+            <div class="hero-demo-actions" inert role="group" aria-label="Демонстрація на ілюстрації">
+              <div class="hero-demo-buttons">
+                <button type="button" data-hero-adjust="-1" aria-label="Зменшити температуру">−</button>
+                <output class="hero-temperature" aria-label="Цільова температура">22 °C</output>
+                <button type="button" data-hero-adjust="1" aria-label="Збільшити температуру">+</button>
+              </div>
+              <p class="hero-demo-feedback" role="status"></p>
+            </div>
+            <a href="#visualization" data-open-apartment data-open-apartment-room="kitchen">Спробувати в 3D</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="section apartment-3d" id="visualization" aria-labelledby="visualization-title">
+        <div class="section-heading">
+          <h2 id="visualization-title" tabindex="-1">Огляньте квартиру в 3D</h2>
+          <p>Обертайте модель і натискайте позначки, щоб випробувати системи.</p>
+        </div>
+        <div class="apartment-preview" data-apartment-fallback>
+          <div class="apartment-preview-art">
+            <img src="assets/apartment-reel-poster.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+          </div>
+          <div class="apartment-preview-copy">
+            <p class="apartment-load-status" data-apartment-status role="status"></p>
+            <a href="#plan" data-apartment-plan-fallback hidden>Переглянути 2D-план</a>
+            <noscript><a class="button button-primary" href="#plan">Переглянути 2D-план</a></noscript>
+          </div>
+        </div>
+        <div data-apartment-mount hidden></div>
+      </section>
+
+      <section class="section plan-section plan-fallback" id="plan" aria-labelledby="plan-title">
+        <div class="section-heading"><h2 id="plan-title">План квартири</h2><p>Схеми систем і таблиці з цінами є в <a href="#pdf">оригінальних кошторисах</a>.</p></div>
+        <img src="assets/plan-base.webp" width="1080" height="810" loading="lazy" decoding="async" alt="Концептуальний план однокімнатної квартири Gravity">
+      </section>
+
+      <section class="project-reliability" id="reliability" aria-labelledby="reliability-title">
+        <div class="reliability-copy">
+          <h2 id="reliability-title">Локальне керування в електрощиті</h2>
+          <p>Контролер отримує сигнали від датчиків і запускає сценарії. Якщо зникає інтернет, налаштовані локальні сценарії можуть працювати далі, поки є живлення.</p>
+          <a class="reliability-cabinet-link" href="#cabinet-3d" data-open-cabinet>Оглянути електрощит у 3D</a>
+        </div>
+        <img src="assets/gravity-box-orange.webp" alt="Помаранчевий електрощит Gravity.box з модулями за прозорими дверцятами" width="710" height="750" loading="lazy" decoding="async">
+      </section>
+
+      <section class="section cabinet-section" id="cabinet-3d" aria-labelledby="cabinet-title">
+        <div class="section-heading">
+          <h2 id="cabinet-title" tabindex="-1">Що всередині Gravity Box</h2>
+          <p>Відкрийте щит і натискайте номери, щоб оглянути обладнання та резервне живлення.</p>
+        </div>
+        <div class="cabinet-preview" data-cabinet-preview>
+          <div class="cabinet-preview-image"><img src="assets/cabinet-render-poster.webp?v=23" width="900" height="650" decoding="async" loading="lazy" alt="Рендер відкритого Gravity Box та блока резервного живлення"></div>
+          <div class="cabinet-preview-copy">
+            <h3>Огляньте групи обладнання</h3>
+            <p data-cabinet-status role="status">Слабкострумні системи, електрика, розумний дім PRO, блоки живлення та резервне живлення.</p>
+            <a href="#estimate-numbers" data-quote-jump="electric" data-quote-section="5">Перейти до прорахунку електропостачання</a>
+          </div>
+        </div>
+        <div class="cabinet-mount" data-cabinet-mount hidden></div>
+        <p class="cabinet-note">Концептуальна компоновка. Конкретні модулі й розташування залежать від проєкту.</p>
+      </section>
+
+      <div id="project-benefits"></div>
+
+      <section class="section estimate-section" id="estimate" aria-labelledby="estimate-title">
+        <div class="estimate-intro">
+          <div class="section-heading">
+            <h2 id="estimate-title">Вартість розумної квартири</h2>
+            <p>Оберіть напрям і пакет.</p>
+          </div>
+        </div>
+        <div class="estimate-workbench">
+          <div class="estimate-controls">
+            <h3>Напрям і комплектація</h3>
+            <div class="scope-selector" role="group" aria-label="Напрям прорахунку">
+              <button class="scope-card" type="button" data-scope="smart" aria-pressed="true">
+                <span class="scope-indicator" aria-hidden="true"></span>
+                <span class="scope-card-copy"><strong>Розумний дім</strong><small>Клімат, освітлення й керування</small></span>
+              </button>
+              <button class="scope-card" type="button" data-scope="electric" aria-pressed="false">
+                <span class="scope-indicator" aria-hidden="true"></span>
+                <span class="scope-card-copy"><strong>Електропостачання та безпека</strong><small>Електрощит, захист і медіа</small></span>
+              </button>
+            </div>
+            <p class="tier-label" id="tier-label">Пакети з кабелюванням</p>
+            <div class="tier-selector" id="tiers" role="group" aria-labelledby="tier-label"></div>
+            <div class="estimate-panel-actions"></div>
+          </div>
+          <aside class="estimate-summary" id="summary" aria-label="Вартість комплектації" aria-live="polite"></aside>
+        </div>
+        <details class="estimate-items" id="estimate-numbers">
+          <summary class="estimate-breakdown-summary" id="estimate-numbers-title">Ціни за розділами</summary>
+          <div id="estimate-details">
+            <div id="breakdown"></div>
+            <p class="source-note" id="scope-note" hidden></p>
+          </div>
+        </details>
+        <div class="quote-sources" id="pdf">
+          <span>Оригінальні кошториси</span>
+          <a href="pdf/rozumnyi-dim.pdf" target="_blank" rel="noopener">Розумний дім (PDF)</a>
+          <a href="pdf/elektropostachannia-bezpeka.pdf" target="_blank" rel="noopener">Електропостачання та безпека (PDF)</a>
+        </div>
+        <noscript><p>Увімкніть JavaScript для порівняння пакетів або відкрийте <a href="#pdf">оригінальні кошториси</a>.</p></noscript>
+        <p id="estimate-error" class="source-note" hidden>Інтерактивний перегляд тимчасово недоступний. Дані є в оригінальних PDF нижче.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contact" aria-labelledby="contact-title">
+    <div class="shell footer-inner">
+      <div class="footer-about">
+        <h2 id="contact-title">Отримати консультацію</h2>
+        <p>Зателефонуйте нам або залиште номер, щоб ми вам передзвонили.</p>
+        <div class="footer-contacts">
+          <a class="footer-phone" href="tel:+380674667333">+38 067 466 73 33</a>
+          <div class="footer-links">
+            <a href="mailto:info@gravity.com.ua">info@gravity.com.ua</a>
+            <a href="https://www.instagram.com/smart_home_gravity/">Instagram</a>
+            <a href="https://gravity.com.ua/kontakty/">Усі контакти</a>
+          </div>
+        </div>
+      </div>
+      <form class="callback-form" hidden aria-describedby="callback-status" aria-labelledby="callback-title">
+        <h3 id="callback-title">Передзвоніть мені</h3>
+        <div class="callback-fields">
+          <label>Ім’я <input name="name" required maxlength="80" autocomplete="name"></label>
+          <label>Номер телефону <input name="phone" type="tel" required maxlength="32" autocomplete="tel" placeholder="+380"></label>
+          <label class="callback-interest">Що вас цікавить <span>необов’язково</span><textarea name="interest" maxlength="500" rows="2"></textarea></label>
+        </div>
+        <div class="callback-actions">
+          <button class="button button-primary" type="submit">Перевірити форму</button>
+          <p class="callback-status" id="callback-status" role="status">Демоверсія для портфоліо. Дані залишаються в браузері.</p>
+        </div>
+      </form>
+    </div>
+  </footer>
+</body>
+</html>

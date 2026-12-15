@@ -1,0 +1,141 @@
+.quote-document-print { display: none; }
+.quote-document-dialog {
+  --quote-doc-ink: #261e19;
+  width: min(920px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(90dvh, 980px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #ddc5b2;
+  border-radius: 17px;
+  background: #faf4eb;
+  color: var(--quote-doc-ink);
+  box-shadow: 0 28px 95px #1f140e65;
+}
+.quote-document-dialog[open] { display: flex; flex-direction: column; animation: quote-document-enter .24s ease-out; }
+.quote-document-dialog::backdrop { background: #211812a8; }
+.quote-document-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 13px;
+  padding: 12px clamp(12px, 2.7vw, 24px);
+  border-bottom: 1px solid #e8d9cc;
+  background: #fffaf4;
+}
+.quote-document-bar h2 { margin: 0; font-size: clamp(1rem, 2.9vw, 1.24rem); }
+.quote-document-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.quote-document-buttons form { margin: 0; }
+.quote-document-buttons .button { min-height: 37px; padding: 6px 12px; font-size: .85rem; }
+.quote-document-preview { overflow: auto; overscroll-behavior: contain; padding: clamp(12px, 3vw, 27px); }
+.quote-document-preview:focus-visible { outline: 2px solid #a8522e; outline-offset: -3px; }
+
+.quote-paper {
+  --quote-paper-ink: #271e1a;
+  --quote-paper-muted: #614d41;
+  --quote-paper-accent: #8e4627;
+  --quote-paper-rule: #e3d3c4;
+  width: min(100%, 185mm);
+  margin: 0 auto;
+  padding: clamp(13px, 3.4vw, 32px);
+  border: 1px solid #e9dbce;
+  border-radius: 9px;
+  background: #fffdf9;
+  color: var(--quote-paper-ink);
+  font-family: Manrope, Arial, sans-serif;
+  font-size: .93rem;
+  line-height: 1.48;
+}
+.quote-paper-head { display: flex; align-items: center; justify-content: space-between; gap: 7px 12px; padding-bottom: 9px; border-bottom: 1px solid #a95a34; }
+.quote-paper-head img { display: block; width: clamp(82px, 16vw, 126px); height: auto; filter: brightness(0) saturate(100%); }
+.quote-paper-head p { margin: 0; color: var(--quote-paper-accent); font-size: .79em; font-weight: 780; text-align: right; }
+.quote-paper-lead { margin: clamp(15px, 2.5vw, 26px) 0 17px; }
+.quote-paper h1 { margin: 0; font-size: clamp(1.46rem, 5vw, 2.75rem); line-height: 1.08; letter-spacing: -.055em; }
+.quote-paper-lead > p { margin: 4px 0 13px; color: var(--quote-paper-muted); font-weight: 690; }
+.quote-paper-prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 0; }
+.quote-paper-prices div { min-width: 0; padding: 8px 10px; border: 1px solid var(--quote-paper-rule); border-radius: 7px; background: #f8efe5; }
+.quote-paper-prices dt { margin: 0; color: var(--quote-paper-muted); font-size: .8em; font-weight: 700; }
+.quote-paper-prices dd { margin: 2px 0 0; font-size: clamp(.94rem, 2.8vw, 1.38rem); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.quote-paper-prices div.quote-paper-total { border-color: #b96c47; background: #f6e2d2; }
+.quote-paper-total dd { color: #7b371d; }
+.quote-paper h2 { margin: 0 0 6px; font-size: 1.16em; font-weight: 800; letter-spacing: -.016em; }
+.quote-paper h3 { margin: 0 0 4px; font-size: 1.02em; font-weight: 780; }
+.quote-paper-functions { margin: 15px 0; }
+.quote-paper-function-group { margin: 7px 0 10px; }
+.quote-paper-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: right; font-size: .88em; line-height: 1.35; }
+.quote-paper-table th, .quote-paper-table td { padding: 5px; border-bottom: 1px solid var(--quote-paper-rule); overflow-wrap: anywhere; }
+.quote-paper-table thead th { background: #f5ebe1; color: #583e31; font-weight: 780; }
+.quote-paper-table th:first-child { text-align: left; }
+.quote-paper-table tbody th { font-weight: 590; }
+.quote-paper-table td { font-variant-numeric: tabular-nums; }
+.quote-paper-table td:last-child, .quote-paper-quantity thead th:last-child { white-space: nowrap; }
+.quote-paper-summary thead th:nth-child(n+2) { width: 25%; }
+.quote-paper-quantity thead th:last-child { width: 24%; }
+.quote-paper-quantity td { min-width: 32px; color: #783a21; font-weight: 790; }
+.quote-paper-price-note { margin: 9px 0; padding: 7px 9px; border-left: 2px solid #ab5835; background: #f8efe6; color: #634536; font-size: .85em; }
+.quote-paper-note { margin: 4px 0; color: var(--quote-paper-muted); font-size: .82em; }
+.quote-paper-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 9px 19px; padding-top: 9px; border-top: 1px solid #a95a34; }
+.quote-paper-footer p { margin: 2px 0; color: var(--quote-paper-muted); font-size: .82em; }
+.quote-paper-footer h2 { margin-bottom: 3px; font-size: .94em; }
+.quote-paper-footer a { color: var(--quote-paper-accent); text-underline-offset: .14em; }
+.quote-paper-contacts { display: grid; gap: 3px; font-size: .85em; }
+
+@media (max-width: 550px) {
+  .quote-document-dialog { width: calc(100vw - 14px); max-height: 96dvh; border-radius: 13px; }
+  .quote-paper { font-size: .87rem; }
+  .quote-paper-prices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quote-paper-prices div.quote-paper-total { grid-column: 1 / -1; }
+  .quote-paper-table th, .quote-paper-table td { padding: 4px 3px; }
+  .quote-paper-summary thead th:not(:first-child) { font-size: .7rem; white-space: nowrap; }
+  .quote-paper-summary thead th:last-child { width: 32%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quote-document-dialog[open] { animation: none; }
+}
+@keyframes quote-document-enter {
+  from { transform: translateY(5px); }
+  to { transform: translateY(0); }
+}
+@media screen {
+  html.quote-document-open { overflow: hidden; }
+}
+
+@page gravity-quote-document {
+  size: A4 portrait;
+  margin: 12mm 13mm 13mm;
+  @bottom-left { content: 'Gravity'; font: 8pt Arial, sans-serif; color: #6c5143; }
+  @bottom-right { content: counter(page) ' / ' counter(pages); font: 8pt Arial, sans-serif; color: #6c5143; }
+}
+@media print {
+  html.quote-document-open, html.quote-document-open body { overflow: visible !important; min-height: 0 !important; background: #fff !important; }
+  html.quote-document-open body > :not(.quote-document-print) { display: none !important; }
+  html.quote-document-open .quote-document-dialog::backdrop { display: none !important; }
+  html.quote-document-open .quote-document-print { display: block; }
+  .quote-document-print .quote-paper {
+    page: gravity-quote-document;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    font-size: 10pt;
+    line-height: 1.38;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .quote-document-print .quote-paper h1 { font-size: 24pt; }
+  .quote-document-print .quote-paper-head { padding-bottom: 6px; }
+  .quote-document-print .quote-paper-head img { width: 100px; }
+  .quote-document-print .quote-paper-lead { margin: 12px 0; break-inside: avoid; }
+  .quote-document-print .quote-paper-prices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .quote-document-print .quote-paper-prices div { padding: 6px 8px; }
+  .quote-document-print .quote-paper-prices dd { font-size: 14pt; }
+  .quote-document-print .quote-paper-summary { break-inside: avoid; }
+  .quote-document-print .quote-paper h2, .quote-document-print .quote-paper h3 { break-after: avoid; }
+  .quote-document-print .quote-paper-functions { margin: 11px 0 6px; }
+  .quote-document-print .quote-paper-function-group { margin: 6px 0 8px; break-inside: avoid; }
+  .quote-document-print .quote-paper-table tr { break-inside: avoid; }
+  .quote-document-print .quote-paper-table th, .quote-document-print .quote-paper-table td { padding: 2.1px 5px; }
+  .quote-document-print .quote-paper-footer { padding-top: 5px; break-inside: avoid; }
+}

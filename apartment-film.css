@@ -1,0 +1,40 @@
+.apartment-film-active { overflow: hidden; }
+.apartment-film {
+  width: min(920px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 22px);
+  border: 1px solid #ae8c75;
+  border-radius: 17px;
+  padding: 0;
+  background: #29211d;
+  color: #fff2e4;
+  box-shadow: 0 24px 76px #130c07ad;
+  overflow: auto;
+}
+.apartment-film[open] { animation: apartment-film-open .23s ease-out; }
+.apartment-film::backdrop { background: #17120fc7; }
+.apartment-film-bar { display: flex; justify-content: space-between; align-items: center; gap: 13px; padding: 13px 17px; }
+.apartment-film-bar h2 { font-size: clamp(1.14rem, 2.5vw, 1.67rem); letter-spacing: -.044em; }
+.apartment-film-close { flex: none; color: #fff0e0; background: #392b24; border-color: #a18471; }
+.apartment-film-close:hover { background: #513a2d; }
+.apartment-film :focus-visible { outline-color: #ffb992; }
+.apartment-film video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100dvh - 177px); background: #160f0e; }
+.apartment-film > p { padding: 13px 17px; color: #eddbcd; font-size: .88rem; line-height: 1.45; }
+.apartment-film > .apartment-film-error { color: #ffd4b3; padding-top: 0; }
+.apartment-film-launch, .apartment-share-button { min-height: 39px; padding-block: 5px; }
+.apartment-film-launch::before { content: ''; margin-right: 8px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 7px solid currentColor; }
+.apartment-viewer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 8px; }
+.apartment-viewer-links .apartment-source { margin-top: 0; }
+.apartment-share-status, .apartment-share-field { flex: 0 0 100%; color: var(--muted); font-size: .86rem; }
+.apartment-share-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.apartment-share-field { display: grid; gap: 4px; }
+.apartment-share-field input { width: min(560px, 100%); min-width: 0; padding: 7px 9px; border: 1px solid #c4ae9b; border-radius: 7px; color: var(--ink); background: var(--canvas); font: inherit; }
+@keyframes apartment-film-open { from { translate: 0 9px; } to { translate: 0 0; } }
+@media (max-width: 480px) {
+  .apartment-film-bar { padding: 10px 13px; }
+  .apartment-film-close { min-height: 39px; padding-inline: 10px; font-size: .8rem; }
+  .apartment-film > p { padding-inline: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .apartment-film[open] { animation: none; }
+}

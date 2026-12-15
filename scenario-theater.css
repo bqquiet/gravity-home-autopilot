@@ -1,0 +1,182 @@
+.scenario-has-theater > .scenario-play {
+  margin-inline-start: auto;
+}
+
+.scenario-theater-launch,
+.scenario-theater-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 45px;
+  border: 1px solid var(--line, #e1d7ca);
+  border-radius: 10px;
+  padding: 9px 14px;
+  background: var(--canvas, #fffdf8);
+  color: var(--ink, #26201c);
+  font-size: .9rem;
+  line-height: 1.25;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .18s, border-color .18s;
+}
+
+.scenario-theater-launch:hover {
+  border-color: #b76c48;
+  background: #fff5ea;
+}
+
+.scenario-theater-icon {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--accent-text, #9b4726);
+}
+
+.scenario-theater-icon::before,
+.scenario-theater-icon::after {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1.6px solid currentColor;
+  content: '';
+}
+
+.scenario-theater-icon::before {
+  top: 0;
+  left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.scenario-theater-icon::after {
+  right: 0;
+  bottom: 0;
+  border-top: 0;
+  border-left: 0;
+}
+
+.scenario-theater-active {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.scenario-theater {
+  position: fixed;
+  inset: 0;
+  width: min(calc(100% - 28px), 1500px);
+  height: calc(100dvh - 28px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #bca695;
+  border-radius: 21px;
+  color: var(--ink, #26201c);
+  background: var(--paper, #f6f2eb);
+  box-shadow: 0 22px 70px #130c0766;
+  overflow: hidden;
+}
+
+.scenario-theater[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: scenario-theater-in .22s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.scenario-theater::backdrop {
+  background: #1c1613d1;
+}
+
+@keyframes scenario-theater-in {
+  from { transform: translateY(7px) scale(.99); }
+  to { transform: none; }
+}
+
+.scenario-theater-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px clamp(14px, 2.4vw, 34px);
+  border-bottom: 1px solid #5d4739;
+  background: var(--night, #241f1c);
+  color: #fff6eb;
+}
+
+.scenario-theater-header h2 {
+  font-size: clamp(1.08rem, 2vw, 1.35rem);
+  font-weight: 760;
+}
+
+.scenario-theater-close {
+  flex: none;
+  border-color: #a38776;
+  background: transparent;
+  color: #fff6eb;
+}
+
+.scenario-theater-close:hover {
+  border-color: var(--peach, #f4b08a);
+  background: #fff1dc20;
+}
+
+.scenario-theater-close:focus-visible { outline-color: #ffd0ad; }
+.scenario-theater-close span { font-size: 1.35rem; line-height: .9; }
+
+.scenario-theater-body {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.scenario-theater .scenarios-section {
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  padding: 14px clamp(12px, 2.4vw, 34px) 20px;
+  border-top: none;
+}
+
+.scenario-theater .scenario-heading,
+.scenario-theater .scenario-theater-launch {
+  display: none;
+}
+
+@media (min-width: 761px) {
+  .scenario-theater .scenario-layout {
+    grid-template-columns: minmax(0, 1.88fr) minmax(300px, 1fr);
+  }
+
+  .scenario-theater .scenario-stage {
+    width: min(100%, max(310px, calc(133.333dvh - 526px)));
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .scenario-theater {
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 490px) {
+  .scenario-has-theater {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .scenario-has-theater > .scenario-modes { grid-column: 1 / -1; }
+  .scenario-has-theater > .scenario-play { margin-inline-start: 0; padding-inline: 9px; }
+  .scenario-theater-launch { padding-inline: 10px; font-size: .82rem; }
+  .scenario-theater .scenario-has-theater { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scenario-theater[open] { animation: none; }
+  .scenario-theater-launch, .scenario-theater-close { transition: none; }
+}

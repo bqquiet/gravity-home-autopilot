@@ -1,0 +1,82 @@
+.site-header nav a { position: relative; }
+.site-header nav a[aria-current="location"] { color: var(--accent-text); }
+.site-header nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-text);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s ease;
+}
+.site-header nav a[aria-current="location"]::after { transform: scaleX(1); }
+.site-header nav a:hover { text-decoration: none; }
+.site-header nav a:hover::after { transform: scaleX(1); }
+
+.category > summary { scroll-margin-top: 104px; }
+.category-links { display: flex; flex-wrap: wrap; column-gap: 18px; }
+.estimate-panel-actions { margin-top: 14px; }
+
+.apartment-3d { position: relative; border-top: 1px solid var(--line); }
+.apartment-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 21px;
+  border: 1px solid var(--line);
+  background: var(--night);
+  color: #fff6ea;
+  box-shadow: var(--shadow);
+}
+.apartment-preview-art {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 55% 45%, #fcf1e2, #e8d8c5);
+}
+.apartment-preview-art img {
+  width: 100%;
+  height: clamp(190px, 26vw, 310px);
+  align-self: stretch;
+  object-fit: cover;
+}
+.apartment-preview-copy { display: grid; align-content: center; justify-items: start; gap: 13px; padding: clamp(21px, 4vw, 48px); }
+.apartment-load-status { color: #eeddd1; }
+.apartment-load-status:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.apartment-preview-copy .button-primary { color: var(--night); border-color: var(--peach); background: var(--peach); }
+.apartment-preview-copy .button-primary:hover { background: #ffcaa8; border-color: #ffcaa8; }
+.apartment-preview-copy .button-primary:disabled { opacity: .72; cursor: progress; }
+.apartment-preview-copy a { color: #ffc7a4; text-underline-offset: 4px; }
+.apartment-preview-copy :focus-visible { outline-color: var(--peach); }
+.apartment-3d[data-apartment-state="loading"] [data-apartment-mount] { position: absolute; inset-inline: 0; visibility: hidden; }
+.apartment-3d[data-apartment-state="ready"] [data-apartment-mount] { animation: apartment-mount-in .42s ease-out; }
+@keyframes apartment-mount-in { from { translate: 0 9px; } to { translate: 0 0; } }
+
+.button, .tier-card, .scope-card, .document-card { transition-property: background, color, border-color, box-shadow, translate, scale; transition-duration: .21s; }
+.button:active, .tier-card:active, .scope-card:active { scale: .988; }
+.category > summary::after { transition: transform .23s ease; }
+.category[open] table { animation: quote-detail-in .28s ease-out; }
+@keyframes quote-detail-in { from { translate: 0 -4px; } to { translate: 0 0; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .button:not(:disabled):hover { translate: 0 -2px; }
+  .button:not(:disabled):active { translate: 0 0; }
+  .tier-card:not([aria-pressed="true"]):hover, .scope-card:not([aria-pressed="true"]):hover { translate: 0 -2px; }
+  .document-card:has(a:hover) { translate: 0 -3px; border-color: #b98d72; box-shadow: 0 12px 32px #45291316; }
+}
+@media (max-width: 760px) {
+  .apartment-preview { grid-template-columns: minmax(0, 1fr); border-radius: 15px; }
+  .apartment-preview-copy { gap: 9px; }
+  .category > summary { scroll-margin-top: 13px; }
+}
+@media (max-width: 370px) {
+  .site-header nav { gap: 5px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header nav a::after, .button, .tier-card, .scope-card, .document-card, .category > summary::after { transition: none; }
+  .button:not(:disabled):hover, .button:not(:disabled):active, .tier-card:not([aria-pressed="true"]):hover,
+  .scope-card:not([aria-pressed="true"]):hover, .document-card:has(a:hover) { translate: none; }
+  .button:active, .tier-card:active, .scope-card:active { scale: none; }
+  .apartment-3d[data-apartment-state="ready"] [data-apartment-mount], .category[open] table { animation: none; }
+}
