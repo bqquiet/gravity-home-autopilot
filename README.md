@@ -2,7 +2,7 @@
 
 Interactive demo site for smart-home estimates: 3D tours of an apartment and an electrical cabinet, scenario comparisons and a package calculator.
 
-**[🖥️ Open the website](calc.gravity.com.ua)**
+**[🖥️ Open the website](https://calc.gravity.com.ua/)**
 
 ---
 
